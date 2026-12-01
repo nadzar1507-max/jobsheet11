@@ -21,21 +21,49 @@ public class kafe23 {
 
     public static int hitungTotalHarga23(int pilihanMenu, int banyakItem) {
         int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
-        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
-        return hargaTotal;
+        return hargaItems[pilihanMenu - 1] * banyakItem;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskonPromo = total * 50 / 100;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskonPromo = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = total * 10 / 100;
+        }
+
+        return diskonPromo + diskonMember;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
+        boolean isMember = true;
+        Menu("Andi", isMember);
 
         System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
         int pilihanMenu = sc.nextInt();
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = sc.nextInt();
+        sc.nextLine();
 
-        int totalBayar = hitungTotalHarga23(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.nextLine();
+
+        int totalHarga = hitungTotalHarga23(pilihanMenu, banyakItem);
+        int besarDiskon = hitungDiskon(totalHarga, kodePromo, isMember);
+        int totalBayar = totalHarga - besarDiskon;
+
+        System.out.println("Total harga: Rp " + totalHarga);
+        System.out.println("Besar diskon: Rp " + besarDiskon);
+        System.out.println("Total yang harus dibayar: Rp " + totalBayar);
 
         sc.close();
     }
